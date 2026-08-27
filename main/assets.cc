@@ -114,6 +114,11 @@ bool Assets::LoadSrmodelsFromIndex(Assets* assets, cJSON* root) {
             }
             assets->models_list_ = srmodel_load(static_cast<uint8_t*>(ptr));
             if (assets->models_list_ != nullptr) {
+                ESP_LOGI(TAG, "Loaded %d speech recognition model(s) from %s",
+                         assets->models_list_->num, srmodels_file.c_str());
+                for (int i = 0; i < assets->models_list_->num; ++i) {
+                    ESP_LOGI(TAG, "Speech model %d: %s", i, assets->models_list_->model_name[i]);
+                }
                 auto& app = Application::GetInstance();
                 app.GetAudioService().SetModelsList(assets->models_list_);
                 if (need_delete_root) {

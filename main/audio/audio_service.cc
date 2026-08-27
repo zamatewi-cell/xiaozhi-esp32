@@ -194,28 +194,28 @@ bool AudioService::ReadAudioData(std::vector<int16_t>& data, int sample_rate, in
         codec_->EnableInput(true);
     }
 
-    if (codec_->input_sample_rate() != sample_rate) {
-        data.resize(samples * codec_->input_sample_rate() / sample_rate * codec_->input_channels());
-        if (!codec_->InputData(data)) {
-            return false;
-        }
-        if (input_resampler_ != nullptr) {
-            std::lock_guard<std::mutex> lock(input_resampler_mutex_);
-            uint32_t in_sample_num = data.size() / codec_->input_channels();
-            uint32_t output_samples = 0;
-            esp_ae_rate_cvt_get_max_out_sample_num(input_resampler_, in_sample_num, &output_samples);
-            auto resampled = std::vector<int16_t>(output_samples * codec_->input_channels());
-            uint32_t actual_output = output_samples;
-            esp_ae_rate_cvt_process(input_resampler_, (esp_ae_sample_t)data.data(), in_sample_num,
-                                   (esp_ae_sample_t)resampled.data(), &actual_output);
-            resampled.resize(actual_output * codec_->input_channels());
-            data = std::move(resampled);
-        }
-    } else {
-        data.resize(samples * codec_->input_channels());
-        if (!codec_->InputData(data)) {
-            return false;
-        }
+    const int channels = codec_->input_channels();
+    const int input_rate = codec_->input_sample_rate();
+    const size_t raw_samples = (input_rate != sample_rate)
+        ? (samples * input_rate / sample_rate * channels)
+        : (samples * channels);
+
+    data.resize(raw_samples);
+    if (!codec_->InputData(data)) {
+        return false;
+    }
+
+    if (input_rate != sample_rate && input_resampler_ != nullptr) {
+        std::lock_guard<std::mutex> lock(input_resampler_mutex_);
+        uint32_t in_sample_num = data.size() / channels;
+        uint32_t output_samples = 0;
+        esp_ae_rate_cvt_get_max_out_sample_num(input_resampler_, in_sample_num, &output_samples);
+        auto resampled = std::vector<int16_t>(output_samples * channels);
+        uint32_t actual_output = output_samples;
+        esp_ae_rate_cvt_process(input_resampler_, (esp_ae_sample_t)data.data(), in_sample_num,
+                               (esp_ae_sample_t)resampled.data(), &actual_output);
+        resampled.resize(actual_output * channels);
+        data = std::move(resampled);
     }
 
     /* Update the last input time */

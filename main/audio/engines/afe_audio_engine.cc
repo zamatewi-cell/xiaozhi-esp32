@@ -26,8 +26,20 @@ AfeAudioEngine::AfeAudioEngine() {
 
 AfeAudioEngine::~AfeAudioEngine() {
     custom_wake_word_.reset();
+    if (processing_task_ != nullptr) {
+        vTaskDelete(processing_task_);
+        processing_task_ = nullptr;
+    }
     if (afe_data_ != nullptr) {
         afe_iface_->destroy(afe_data_);
+    }
+    if (processing_task_stack_ != nullptr) {
+        heap_caps_free(processing_task_stack_);
+        processing_task_stack_ = nullptr;
+    }
+    if (processing_task_buffer_ != nullptr) {
+        heap_caps_free(processing_task_buffer_);
+        processing_task_buffer_ = nullptr;
     }
     if (wake_word_encode_task_stack_ != nullptr) {
         heap_caps_free(wake_word_encode_task_stack_);
@@ -57,10 +69,15 @@ bool AfeAudioEngine::Initialize(AudioCodec* codec, int frame_duration_ms, srmode
     output_buffer_.reserve(frame_samples_);
 
     if (models_list == nullptr) {
+        ESP_LOGW(TAG, "No loaded speech model list; trying legacy model partition");
         models_ = esp_srmodel_init("model");
         owns_models_ = models_ != nullptr;
     } else {
         models_ = models_list;
+    }
+
+    if (models_ == nullptr) {
+        ESP_LOGE(TAG, "Speech models unavailable; check the assets partition and srmodels.bin");
     }
 
     char* wakenet_model_name = nullptr;
@@ -126,14 +143,14 @@ bool AfeAudioEngine::Initialize(AudioCodec* codec, int frame_duration_ms, srmode
         ? nullptr
         : esp_srmodel_filter(models_, ESP_VADN_PREFIX, nullptr);
     afe_config_t* afe_config = afe_config_init(
-        input_format.c_str(), models_, AFE_TYPE_VC, AFE_MODE_HIGH_PERF);
+        input_format.c_str(), models_, AFE_TYPE_FD, AFE_MODE_LOW_COST);
     if (afe_config == nullptr) {
         ESP_LOGE(TAG, "Failed to create AFE configuration");
         return false;
     }
 
     afe_config->aec_init = codec_->input_reference();
-    afe_config->aec_mode = AEC_MODE_VOIP_HIGH_PERF;
+    afe_config->aec_mode = AEC_MODE_FD_LOW_COST;
     afe_config->aec_nlp_level = AEC_NLP_LEVEL_VERYAGGR;
     afe_config->ns_init = false;
     afe_config->vad_init = kUseAfeForVoiceProcessing;
@@ -170,12 +187,35 @@ bool AfeAudioEngine::Initialize(AudioCodec* codec, int frame_duration_ms, srmode
     }
     afe_iface_->print_pipeline(afe_data_);
 
-    BaseType_t task_created = xTaskCreate([](void* arg) {
-        auto* engine = static_cast<AfeAudioEngine*>(arg);
-        engine->ProcessingTask();
-        vTaskDelete(nullptr);
-    }, "audio_afe", 4096, this, 3, &processing_task_);
-    if (task_created != pdPASS) {
+    const size_t afe_stack_bytes = 4096;
+    if (processing_task_buffer_ == nullptr) {
+        processing_task_buffer_ = (StaticTask_t*)heap_caps_calloc(1, sizeof(StaticTask_t), MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    }
+    if (processing_task_stack_ == nullptr) {
+        processing_task_stack_ = (StackType_t*)heap_caps_calloc(1, afe_stack_bytes, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+        if (processing_task_stack_ == nullptr) {
+            processing_task_stack_ = (StackType_t*)heap_caps_calloc(1, afe_stack_bytes, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+        }
+    }
+
+    if (processing_task_buffer_ != nullptr && processing_task_stack_ != nullptr) {
+        processing_task_ = xTaskCreateStaticPinnedToCore([](void* arg) {
+            auto* engine = static_cast<AfeAudioEngine*>(arg);
+            engine->ProcessingTask();
+            vTaskDelete(nullptr);
+        }, "audio_afe", afe_stack_bytes, this, 3, processing_task_stack_, processing_task_buffer_, 1);
+    } else {
+        BaseType_t task_created = xTaskCreatePinnedToCore([](void* arg) {
+            auto* engine = static_cast<AfeAudioEngine*>(arg);
+            engine->ProcessingTask();
+            vTaskDelete(nullptr);
+        }, "audio_afe", afe_stack_bytes, this, 3, &processing_task_, 1);
+        if (task_created != pdPASS) {
+            processing_task_ = nullptr;
+        }
+    }
+
+    if (processing_task_ == nullptr) {
         ESP_LOGE(TAG, "Failed to create AFE processing task");
         afe_iface_->destroy(afe_data_);
         afe_data_ = nullptr;
@@ -214,6 +254,7 @@ void AfeAudioEngine::Feed(std::vector<int16_t>&& data) {
 
 void AfeAudioEngine::EnableWakeWordDetection(bool enable) {
     if (!HasWakeWord()) {
+        ESP_LOGE(TAG, "No WakeNet model found; wake word detection is unavailable");
         return;
     }
 

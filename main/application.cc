@@ -409,7 +409,9 @@ void Application::CheckAssetsVersion() {
     }
 
     // Apply assets
-    assets.Apply();
+    if (!assets.Apply()) {
+        ESP_LOGE(TAG, "Failed to apply assets; speech models may be unavailable");
+    }
     display->SetChatMessage("system", "");
     display->SetEmotion("robot_2");
 }
@@ -746,6 +748,14 @@ void Application::ContinueOpenAudioChannel(ListeningMode mode) {
         return;
     }
 
+    if (mode == kListeningModeManualStop && !pending_manual_listening_) {
+        SetDeviceState(kDeviceStateIdle);
+        return;
+    }
+    if (mode == kListeningModeManualStop) {
+        pending_manual_listening_ = false;
+    }
+
     // Switch to performance mode before connecting to reduce latency
     auto& board = Board::GetInstance();
     board.SetPowerSaveLevel(PowerSaveLevel::PERFORMANCE);
@@ -781,11 +791,13 @@ void Application::HandleStartListeningEvent() {
 
     if (state == kDeviceStateIdle) {
         if (!protocol_->IsAudioChannelOpened()) {
+            pending_manual_listening_ = true;
             SetDeviceState(kDeviceStateConnecting);
             // Schedule to let the state change be processed first (UI update)
             Schedule([this]() { ContinueOpenAudioChannel(kListeningModeManualStop); });
             return;
         }
+        pending_manual_listening_ = false;
         SetListeningMode(kListeningModeManualStop);
     } else if (state == kDeviceStateSpeaking) {
         AbortSpeaking(kAbortReasonNone);
@@ -800,6 +812,10 @@ void Application::HandleStopListeningEvent() {
         audio_service_.EnableAudioTesting(false);
         SetDeviceState(kDeviceStateWifiConfiguring);
         return;
+    } else if (state == kDeviceStateConnecting && pending_manual_listening_) {
+        // The button can be released while the first WebSocket connection is opening.
+        // Cancel the deferred transition instead of entering listening after release.
+        pending_manual_listening_ = false;
     } else if (state == kDeviceStateListening) {
         if (protocol_) {
             protocol_->SendStopListening();
