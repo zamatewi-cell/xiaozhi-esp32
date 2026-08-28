@@ -98,7 +98,7 @@ void MinyueDisplay::SetupUI() {
     bg_image_ = lv_image_create(lv_screen_active());
     lv_image_set_src(bg_image_, &minyue_bg);
     lv_obj_center(bg_image_);
-    lv_obj_send_to_back(bg_image_);
+    lv_obj_move_background(bg_image_);
 
     // 2. 前景桌面垫位置放置紧凑增量动态桌宠 (220x200)
     minyue_image_ = lv_image_create(lv_screen_active());
