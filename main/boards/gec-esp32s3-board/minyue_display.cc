@@ -22,9 +22,14 @@ static constexpr int16_t kSwipeDownDistance = 90;   // 下滑距离阈值
 static constexpr uint32_t kPettingRevertMs = 1500;  // 摸头松手回弹延时
 static constexpr int kGazeMaxOffsetPx = 14;          // 视线跟随最大水平偏移
 
-static const lv_image_dsc_t* MapEmotionToSprite(const char* emotion) {
+struct AnimSequence {
+    const lv_image_dsc_t* const* frames;
+    size_t count;
+};
+
+static AnimSequence MapEmotionToAnimSequence(const char* emotion) {
     if (emotion == nullptr) {
-        return &minyue_idle;
+        return {minyue_idle_frames, minyue_idle_frame_count};
     }
     if (strcmp(emotion, "happy") == 0 || strcmp(emotion, "laughing") == 0 ||
         strcmp(emotion, "loving") == 0 || strcmp(emotion, "embarrassed") == 0 ||
@@ -33,17 +38,16 @@ static const lv_image_dsc_t* MapEmotionToSprite(const char* emotion) {
         strcmp(emotion, "relaxed") == 0 || strcmp(emotion, "delicious") == 0 ||
         strcmp(emotion, "kissy") == 0 || strcmp(emotion, "confident") == 0 ||
         strcmp(emotion, "silly") == 0) {
-        return &minyue_petting;
+        return {minyue_petting_frames, minyue_petting_frame_count};
     }
     if (strcmp(emotion, "thinking") == 0 || strcmp(emotion, "confused") == 0 ||
         strcmp(emotion, "surprised") == 0 || strcmp(emotion, "shocked") == 0) {
-        return &minyue_thinking;
+        return {minyue_thinking_frames, minyue_thinking_frame_count};
     }
     if (strcmp(emotion, "talking") == 0 || strcmp(emotion, "speaking") == 0) {
-        return &minyue_speaking;
+        return {minyue_speaking_frames, minyue_speaking_frame_count};
     }
-    // neutral / sleepy / sad / angry / crying / unknown -> idle
-    return &minyue_idle;
+    return {minyue_idle_frames, minyue_idle_frame_count};
 }
 
 MinyueDisplay::MinyueDisplay(esp_lcd_panel_io_handle_t panel_io, esp_lcd_panel_handle_t panel,
@@ -53,9 +57,35 @@ MinyueDisplay::MinyueDisplay(esp_lcd_panel_io_handle_t panel_io, esp_lcd_panel_h
                     swap_xy) {}
 
 MinyueDisplay::~MinyueDisplay() {
+    if (anim_timer_ != nullptr) {
+        lv_timer_delete(anim_timer_);
+        anim_timer_ = nullptr;
+    }
     if (petting_revert_timer_ != nullptr) {
         lv_timer_delete(petting_revert_timer_);
         petting_revert_timer_ = nullptr;
+    }
+}
+
+void MinyueDisplay::OnAnimTimer(lv_timer_t* timer) {
+    auto* self = static_cast<MinyueDisplay*>(lv_timer_get_user_data(timer));
+    if (self->minyue_image_ == nullptr || self->current_anim_frames_ == nullptr ||
+        self->current_frame_count_ == 0) {
+        return;
+    }
+    self->current_frame_idx_ = (self->current_frame_idx_ + 1) % self->current_frame_count_;
+    lv_image_set_src(self->minyue_image_, self->current_anim_frames_[self->current_frame_idx_]);
+}
+
+void MinyueDisplay::SwitchAnimation(const lv_image_dsc_t* const* frames, size_t count) {
+    if (frames == nullptr || count == 0 || current_anim_frames_ == frames) {
+        return;
+    }
+    current_anim_frames_ = frames;
+    current_frame_count_ = count;
+    current_frame_idx_ = 0;
+    if (minyue_image_ != nullptr && current_anim_frames_ != nullptr) {
+        lv_image_set_src(minyue_image_, current_anim_frames_[0]);
     }
 }
 
@@ -65,12 +95,16 @@ void MinyueDisplay::SetupUI() {
     DisplayLockGuard lock(this);
 
     minyue_image_ = lv_image_create(emoji_box_);
-    base_sprite_ = &minyue_idle;
-    lv_image_set_src(minyue_image_, base_sprite_);
-    // Setup stable center image rendering without high-frequency reflow
+    current_anim_frames_ = minyue_idle_frames;
+    current_frame_count_ = minyue_idle_frame_count;
+    current_frame_idx_ = 0;
+    lv_image_set_src(minyue_image_, current_anim_frames_[0]);
     lv_obj_center(minyue_image_);
 
-    // 关键修复：开启触摸并绑定触摸事件监听
+    // 启动 8fps (125ms) 平滑序列帧动态播放
+    anim_timer_ = lv_timer_create(OnAnimTimer, 125, this);
+
+    // 开启全屏与组件触摸监听
     lv_obj_add_flag(lv_screen_active(), LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_flag(container_, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_flag(minyue_image_, LV_OBJ_FLAG_CLICKABLE);
@@ -78,9 +112,7 @@ void MinyueDisplay::SetupUI() {
     lv_obj_add_event_cb(minyue_image_, OnTouchEvent, LV_EVENT_ALL, this);
 }
 
-void MinyueDisplay::StartBreathing() {
-    // Breathing animation disabled temporarily to eliminate SPI tearing/flickering
-}
+void MinyueDisplay::StartBreathing() {}
 
 void MinyueDisplay::ShowSprite(const void* sprite) {
     if (minyue_image_ != nullptr && sprite != nullptr) {
@@ -101,9 +133,9 @@ void MinyueDisplay::SetEmotion(const char* emotion) {
     lv_obj_add_flag(emoji_image_, LV_OBJ_FLAG_HIDDEN);
     lv_obj_remove_flag(minyue_image_, LV_OBJ_FLAG_HIDDEN);
 
-    base_sprite_ = MapEmotionToSprite(emotion);
+    auto seq = MapEmotionToAnimSequence(emotion);
     if (!speaking_) {
-        ShowSprite(base_sprite_);
+        SwitchAnimation(seq.frames, seq.count);
     }
 }
 
@@ -113,7 +145,11 @@ void MinyueDisplay::SetSpeaking(bool speaking) {
         return;
     }
     speaking_ = speaking;
-    ShowSprite(speaking ? static_cast<const void*>(&minyue_speaking) : base_sprite_);
+    if (speaking) {
+        SwitchAnimation(minyue_speaking_frames, minyue_speaking_frame_count);
+    } else {
+        SwitchAnimation(minyue_idle_frames, minyue_idle_frame_count);
+    }
 }
 
 void MinyueDisplay::SetGaze(float nx) {
@@ -158,16 +194,19 @@ void MinyueDisplay::OnTouchEvent(lv_event_t* e) {
 }
 
 void MinyueDisplay::HandlePress(lv_point_t& point) {
-    // 控制中心展开时，点击其上部分收起
+    ESP_LOGI(TAG, "Touch point detected: x=%d, y=%d", point.x, point.y);
+
+    // 控制中心展开时，点击收起
     if (control_center_ != nullptr && lv_obj_get_y(control_center_) >= 0) {
         ShowControlCenter(false);
         return;
     }
 
-    if (point.y <= kPettingZoneMaxY) {
-        // 摸摸头 -> 害羞大笑
-        ESP_LOGI(TAG, "Petting zone touched (y=%d)", point.y);
-        ShowSprite(&minyue_petting);
+    if (point.y <= 160) {
+        // 摸摸头 -> 播放抚摸大笑动态序列 (8帧循环)
+        ESP_LOGI(TAG, "Petting interaction triggered (y=%d)", point.y);
+        SwitchAnimation(minyue_petting_frames, minyue_petting_frame_count);
+
         if (petting_revert_timer_ != nullptr) {
             lv_timer_delete(petting_revert_timer_);
         }
@@ -175,32 +214,17 @@ void MinyueDisplay::HandlePress(lv_point_t& point) {
             [](lv_timer_t* timer) {
                 auto* self = static_cast<MinyueDisplay*>(lv_timer_get_user_data(timer));
                 if (!self->speaking_) {
-                    self->ShowSprite(self->base_sprite_);
+                    self->SwitchAnimation(minyue_idle_frames, minyue_idle_frame_count);
                 }
                 self->petting_revert_timer_ = nullptr;
             },
-            kPettingRevertMs, this);
+            2000, this);
         lv_timer_set_repeat_count(petting_revert_timer_, 1);
-    } else if (point.y <= kPokingZoneMaxY) {
-        // 戳眼睛 -> 受惊(晕圈眼)闪避
-        ESP_LOGI(TAG, "Poking zone touched (y=%d)", point.y);
-        ShowSprite(&minyue_thinking);
-        lv_anim_delete(minyue_image_, nullptr);
-        lv_anim_t dodge;
-        lv_anim_init(&dodge);
-        lv_anim_set_var(&dodge, minyue_image_);
-        lv_anim_set_values(&dodge, 0, 16);
-        lv_anim_set_duration(&dodge, 120);
-        lv_anim_set_playback_duration(&dodge, 120);
-        lv_anim_set_repeat_count(&dodge, 2);
-        lv_anim_set_path_cb(&dodge, lv_anim_path_ease_in_out);
-        lv_anim_set_exec_cb(&dodge, [](void* obj, int32_t value) {
-            lv_obj_set_x(static_cast<lv_obj_t*>(obj), value);
-        });
-        lv_anim_set_completed_cb(&dodge, [](lv_anim_t* anim) {
-            lv_obj_set_x(static_cast<lv_obj_t*>(anim->var), 0);
-        });
-        lv_anim_start(&dodge);
+    } else {
+        // 戳脸互动 -> 播放思考蚊香眼动态序列
+        ESP_LOGI(TAG, "Poking interaction triggered (y=%d)", point.y);
+        SwitchAnimation(minyue_thinking_frames, minyue_thinking_frame_count);
+
         if (petting_revert_timer_ != nullptr) {
             lv_timer_delete(petting_revert_timer_);
         }
@@ -208,11 +232,11 @@ void MinyueDisplay::HandlePress(lv_point_t& point) {
             [](lv_timer_t* timer) {
                 auto* self = static_cast<MinyueDisplay*>(lv_timer_get_user_data(timer));
                 if (!self->speaking_) {
-                    self->ShowSprite(self->base_sprite_);
+                    self->SwitchAnimation(minyue_idle_frames, minyue_idle_frame_count);
                 }
                 self->petting_revert_timer_ = nullptr;
             },
-            1000, this);
+            1500, this);
         lv_timer_set_repeat_count(petting_revert_timer_, 1);
     }
 }

@@ -40,12 +40,20 @@ private:
     lv_obj_t* minyue_image_ = nullptr;
     lv_anim_t breathing_anim_;
 
+    // Dynamic sequence player
+    const lv_image_dsc_t* const* current_anim_frames_ = nullptr;
+    size_t current_frame_count_ = 0;
+    size_t current_frame_idx_ = 0;
+    lv_timer_t* anim_timer_ = nullptr;
+    static void OnAnimTimer(lv_timer_t* timer);
+
     // Base emotion shown when the mouth is not moving.
     const void* base_sprite_ = nullptr;   // lv_image_dsc_t const*
     bool speaking_ = false;
 
     void StartBreathing();
     void ShowSprite(const void* sprite);
+    void SwitchAnimation(const lv_image_dsc_t* const* frames, size_t count);
 
     // Touch interaction (module 2)
     static void OnTouchEvent(lv_event_t* e);
