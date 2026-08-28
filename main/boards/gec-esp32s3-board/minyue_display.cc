@@ -108,8 +108,8 @@ void MinyueDisplay::SetupUI() {
     lv_image_set_src(minyue_image_, current_anim_frames_[0]);
     lv_obj_set_pos(minyue_image_, MINYUE_BOX_X, MINYUE_BOX_Y);
 
-    // 启动 200ms 平滑序列帧动态播放
-    anim_timer_ = lv_timer_create(OnAnimTimer, 200, this);
+    // 启动 350ms 平滑呼吸/眨眼动态播放
+    anim_timer_ = lv_timer_create(OnAnimTimer, 350, this);
 
     // 开启全屏与组件触摸监听
     lv_obj_add_flag(lv_screen_active(), LV_OBJ_FLAG_CLICKABLE);
