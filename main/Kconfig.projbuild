@@ -862,6 +862,16 @@ config USE_MULTILINE_CHAT_MESSAGE
         When disabled (default), a single-line horizontally scrolling label
         is shown at the bottom of the screen.
 
+config MINYUE_FACE_GAZE
+    bool "Minyue face gaze tracking (esp-dl human face detection)"
+    depends on BOARD_TYPE_GEC_ESP32S3_BOARD && IDF_TARGET_ESP32S3
+    default n
+    help
+        Runs a low-priority 5 fps human-face detection task (esp-dl
+        HumanFaceDetectMSR01/MNP01) while the device is idle, and maps the
+        face position to a small horizontal gaze offset of the on-screen
+        Minyue sprite. Requires the espressif/esp-dl managed component.
+
 choice WAKE_WORD_TYPE
     prompt "Wake Word Implementation Type"
     default USE_AFE_WAKE_WORD if (IDF_TARGET_ESP32S3 || IDF_TARGET_ESP32P4 || IDF_TARGET_ESP32S31) && SPIRAM

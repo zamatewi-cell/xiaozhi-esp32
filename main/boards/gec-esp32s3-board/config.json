@@ -8,7 +8,8 @@
                 "CONFIG_BOARD_TYPE_GEC_ESP32S3_BOARD=y",
                 "CONFIG_USE_DEVICE_AEC=y",
                 "CONFIG_SPIRAM_ALLOW_STACK_EXTERNAL_MEMORY=y",
-                "CONFIG_ESPTOOLPY_FLASHMODE_DIO=y"
+                "CONFIG_ESPTOOLPY_FLASHMODE_DIO=y",
+                "CONFIG_MINYUE_FACE_GAZE=y"
             ]
         }
     ]
