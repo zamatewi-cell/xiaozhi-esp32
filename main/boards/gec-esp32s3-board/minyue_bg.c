@@ -1,5 +1,5 @@
 // Auto-generated 480x320 background wallpaper
-#include <lvgl.h>
+#include "minyue_sprites.h"
 #include <stddef.h>
 
 static const uint8_t minyue_bg_map[307200] = {
