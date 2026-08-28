@@ -64,15 +64,18 @@ void MinyueDisplay::SetupUI() {
 
     DisplayLockGuard lock(this);
 
-    // Replace the stock emoji content with the Minyue sprite.
-    lv_obj_add_flag(emoji_label_, LV_OBJ_FLAG_HIDDEN);
-    lv_obj_add_flag(emoji_image_, LV_OBJ_FLAG_HIDDEN);
-
     minyue_image_ = lv_image_create(emoji_box_);
     base_sprite_ = &minyue_idle;
     lv_image_set_src(minyue_image_, base_sprite_);
     // Setup stable center image rendering without high-frequency reflow
     lv_obj_center(minyue_image_);
+
+    // 关键修复：开启触摸并绑定触摸事件监听
+    lv_obj_add_flag(lv_screen_active(), LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_flag(container_, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_flag(minyue_image_, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_event_cb(lv_screen_active(), OnTouchEvent, LV_EVENT_ALL, this);
+    lv_obj_add_event_cb(minyue_image_, OnTouchEvent, LV_EVENT_ALL, this);
 }
 
 void MinyueDisplay::StartBreathing() {

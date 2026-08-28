@@ -1,4 +1,4 @@
-// Auto-generated pure clean sprite headers from AI video frames
+// Auto-generated 480x320 composed scene with background and Minyue
 #ifndef MINYUE_SPRITES_H
 #define MINYUE_SPRITES_H
 
