@@ -1,13 +1,13 @@
-// Auto-generated 12-fps GIF animation assets
+// Auto-generated 10-fps GIF animation assets
 #ifndef MINYUE_SPRITES_H
 #define MINYUE_SPRITES_H
 
 #include <lvgl.h>
 
-#define MINYUE_BOX_X 130
-#define MINYUE_BOX_Y 100
-#define MINYUE_BOX_W 220
-#define MINYUE_BOX_H 200
+#define MINYUE_BOX_X 140
+#define MINYUE_BOX_Y 120
+#define MINYUE_BOX_W 200
+#define MINYUE_BOX_H 180
 
 #ifdef __cplusplus
 extern "C" {
