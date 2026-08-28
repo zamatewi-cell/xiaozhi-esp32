@@ -1,0 +1,4 @@
+Command: cmake -G Ninja -DPYTHON_DEPS_CHECKED=1 -DPYTHON=C:\Espressif\tools\python\v5.5.5\venv\Scripts\python.exe -DESP_PLATFORM=1 -DIDF_TARGET=esp32s3 -DCCACHE_ENABLE=0 D:\code\05-esp32\day08\xiaozhi-esp32
+D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_codec_dev/Kconfig:4: warning: ESP_IDF_VERSION has 'option env="ESP_IDF_VERSION"', but the environment variable ESP_IDF_VERSION is not set
+78/esp_wifi_connect: IDF_VERSION_MAJOR is 5
+78/esp_wifi_connect: idf_component_register for v5 used

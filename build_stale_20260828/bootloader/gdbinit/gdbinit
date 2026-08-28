@@ -1,0 +1,2 @@
+source D:/code/05-esp32/day08/xiaozhi-esp32/build/bootloader/gdbinit/symbols
+source D:/code/05-esp32/day08/xiaozhi-esp32/build/bootloader/gdbinit/connect

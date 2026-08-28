@@ -1,0 +1,359 @@
+Command: ninja all
+[0/2] Re-checking globbed directories...
+[1/236] Generating project_elf_src_esp32s3.c
+[2/236] Generating ../../ota_data_initial.bin
+[3/236] Building default assets.bin based on configuration
+Building default assets...
+  sdkconfig: D:/code/05-esp32/day08/xiaozhi-esp32/sdkconfig
+  builtin_text_font: font_noto_sans_basic_20_4
+  emoji_collection: noto-color-emoji_128
+  output: D:/code/05-esp32/day08/xiaozhi-esp32/build/generated_assets.bin
+  wakenet models: wn9_nihaoxiaozhi_tts (will be packaged)
+Starting to build assets...
+Copied directory: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp-sr/model\wakenet_model\wn9_nihaoxiaozhi_tts -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\srmodels\wn9_nihaoxiaozhi_tts
+Added wakenet model: wn9_nihaoxiaozhi_tts
+Generated: D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\srmodels\srmodels.bin
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\srmodels\srmodels.bin -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\srmodels.bin
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\cbin\font_noto_sans_common_20_4.bin -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\font_noto_sans_common_20_4.bin
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\angry.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\angry.png
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\confident.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\confident.png
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\confused.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\confused.png
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\cool.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\cool.png
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\crying.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\crying.png
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\delicious.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\delicious.png
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\embarrassed.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\embarrassed.png
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\funny.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\funny.png
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\happy.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\happy.png
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\kissy.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\kissy.png
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\laughing.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\laughing.png
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\loving.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\loving.png
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\neutral.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\neutral.png
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\relaxed.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\relaxed.png
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\sad.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\sad.png
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\shocked.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\shocked.png
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\silly.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\silly.png
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\sleepy.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\sleepy.png
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\surprised.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\surprised.png
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\thinking.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\thinking.png
+Copied: D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_128\winking.png -> D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\winking.png
+Generated: D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\assets\index.json
+Generated: D:/code/05-esp32/day08/xiaozhi-esp32/build\temp_build\config.json
+All files have been merged into assets.bin
+Successfully generated assets.bin: D:/code/05-esp32/day08/xiaozhi-esp32/build/generated_assets.bin
+Assets file size: 1734.06K (1775677 bytes)
+Build completed successfully!
+[4/236] Generating D:/code/05-esp32/day08/xiaozhi-esp32/build/esp-idf/esp_system/ld/memory.ld linker script...
+[5/236] Generating D:/code/05-esp32/day08/xiaozhi-esp32/build/esp-idf/esp_system/ld/sections.ld.in linker script...
+[6/236] Generating ../../partition_table/partition-table.bin
+Partition table binary generated. Contents:
+*******************************************************************************
+# ESP-IDF Partition Table
+# Name, Type, SubType, Offset, Size, Flags
+nvs,data,nvs,0x9000,16K,
+otadata,data,ota,0xd000,8K,
+phy_init,data,phy,0xf000,4K,
+ota_0,app,ota_0,0x20000,4032K,
+ota_1,app,ota_1,0x410000,4032K,
+assets,data,spiffs,0x800000,8M,
+*******************************************************************************
+[7/236] Creating directories for 'bootloader'
+[8/236] Linking C static library esp-idf\esp_http_server\libesp_http_server.a
+[9/236] No download step for 'bootloader'
+[10/236] No update step for 'bootloader'
+[11/236] No patch step for 'bootloader'
+[12/236] Linking C static library esp-idf\esp-tls\libesp-tls.a
+[13/236] Linking C static library esp-idf\http_parser\libhttp_parser.a
+[14/236] Linking C static library esp-idf\esp_gdbstub\libesp_gdbstub.a
+[15/236] Linking C static library esp-idf\esp_wifi\libesp_wifi.a
+[16/236] Linking C static library esp-idf\esp_coex\libesp_coex.a
+[17/236] Linking C static library esp-idf\wpa_supplicant\libwpa_supplicant.a
+[18/236] Linking C static library esp-idf\esp_phy\libesp_phy.a
+[19/236] Linking C static library esp-idf\nvs_flash\libnvs_flash.a
+[20/236] Linking C static library esp-idf\esp_netif\libesp_netif.a
+[21/236] Linking C static library esp-idf\lwip\liblwip.a
+[22/236] Linking C static library esp-idf\vfs\libvfs.a
+[23/236] Linking C static library esp-idf\esp_vfs_console\libesp_vfs_console.a
+[24/236] Linking C static library esp-idf\esp_event\libesp_event.a
+[25/236] Linking C static library esp-idf\esp_driver_usb_serial_jtag\libesp_driver_usb_serial_jtag.a
+[26/236] Linking C static library esp-idf\esp_driver_uart\libesp_driver_uart.a
+[27/236] Linking C static library esp-idf\esp_psram\libesp_psram.a
+[28/236] Linking C static library esp-idf\esp_ringbuf\libesp_ringbuf.a
+[29/236] Linking C static library esp-idf\esp_pm\libesp_pm.a
+[30/236] Linking C static library esp-idf\cxx\libcxx.a
+[31/236] Linking C static library esp-idf\pthread\libpthread.a
+[32/236] Linking C static library esp-idf\newlib\libnewlib.a
+[33/236] Linking C static library esp-idf\freertos\libfreertos.a
+[34/236] Linking C static library esp-idf\esp_hw_support\libesp_hw_support.a
+[35/236] Linking C static library esp-idf\esp_security\libesp_security.a
+[36/236] Linking C static library esp-idf\soc\libsoc.a
+[37/236] Linking C static library esp-idf\heap\libheap.a
+[38/236] Linking C static library esp-idf\log\liblog.a
+[39/236] Linking C static library esp-idf\hal\libhal.a
+[40/236] Linking C static library esp-idf\esp_rom\libesp_rom.a
+[41/236] Linking C static library esp-idf\esp_common\libesp_common.a
+[42/236] Linking C static library esp-idf\esp_system\libesp_system.a
+[43/236] Linking C static library esp-idf\esp_timer\libesp_timer.a
+[44/236] Linking C static library esp-idf\spi_flash\libspi_flash.a
+[45/236] Linking C static library esp-idf\esp_driver_gpio\libesp_driver_gpio.a
+[46/236] Linking C static library esp-idf\esp_mm\libesp_mm.a
+[47/236] Linking C static library esp-idf\bootloader_support\libbootloader_support.a
+[48/236] Linking C static library esp-idf\efuse\libefuse.a
+[49/236] Linking C static library esp-idf\esp_partition\libesp_partition.a
+[50/236] Linking C static library esp-idf\app_update\libapp_update.a
+[51/236] Linking C static library esp-idf\esp_bootloader_format\libesp_bootloader_format.a
+[52/236] Linking C static library esp-idf\esp_app_format\libesp_app_format.a
+[53/236] Linking CXX static library esp-idf\mbedtls\mbedtls\library\libmbedtls.a
+[54/236] Linking CXX static library esp-idf\mbedtls\mbedtls\library\libmbedx509.a
+[55/236] Linking CXX static library esp-idf\mbedtls\mbedtls\library\libmbedcrypto.a
+[56/236] Linking CXX static library esp-idf\mbedtls\mbedtls\3rdparty\p256-m\libp256m.a
+[57/236] Linking CXX static library esp-idf\mbedtls\mbedtls\3rdparty\everest\libeverest.a
+[58/236] Generating x509_crt_bundle
+[59/236] Generating ../../x509_crt_bundle.S
+[60/236] Building ASM object esp-idf/mbedtls/CMakeFiles/__idf_mbedtls.dir/__/__/x509_crt_bundle.S.obj
+[61/236] Linking C static library esp-idf\mbedtls\libmbedtls.a
+[62/236] Linking C static library esp-idf\xtensa\libxtensa.a
+[63/236] Linking C static library esp-idf\esp_driver_spi\libesp_driver_spi.a
+[64/236] Linking C static library esp-idf\esp_driver_pcnt\libesp_driver_pcnt.a
+[65/236] Linking C static library esp-idf\sdmmc\libsdmmc.a
+[66/236] Linking C static library esp-idf\esp_driver_gptimer\libesp_driver_gptimer.a
+[67/236] Linking C static library esp-idf\esp_driver_mcpwm\libesp_driver_mcpwm.a
+[68/236] Linking C static library esp-idf\esp_driver_i2s\libesp_driver_i2s.a
+[69/236] Linking C static library esp-idf\esp_driver_tsens\libesp_driver_tsens.a
+[70/236] Linking C static library esp-idf\esp_driver_rmt\libesp_driver_rmt.a
+[71/236] Linking C static library esp-idf\esp_driver_sdm\libesp_driver_sdm.a
+[72/236] Linking C static library esp-idf\esp_driver_i2c\libesp_driver_i2c.a
+[73/236] Linking C static library esp-idf\esp_driver_ledc\libesp_driver_ledc.a
+[74/236] Linking C static library esp-idf\esp_driver_twai\libesp_driver_twai.a
+[75/236] Linking C static library esp-idf\json\libjson.a
+[76/236] Linking C static library esp-idf\tcp_transport\libtcp_transport.a
+[77/236] Linking C static library esp-idf\esp_driver_cam\libesp_driver_cam.a
+[78/236] Linking C static library esp-idf\usb\libusb.a
+[79/236] Generating ../../wifi_configuration_done.html.S
+[80/236] Generating ../../wifi_configuration.html.S
+[81/236] Linking C static library esp-idf\esp_driver_touch_sens\libesp_driver_touch_sens.a
+[82/236] Linking C static library esp-idf\esp_driver_sdmmc\libesp_driver_sdmmc.a
+[83/236] Linking C static library esp-idf\esp_driver_sdspi\libesp_driver_sdspi.a
+[84/236] Linking C static library esp-idf\laride__heatshrink\liblaride__heatshrink.a
+[85/236] Linking C static library esp-idf\78__uart-uhci\lib78__uart-uhci.a
+[86/236] Linking C static library esp-idf\wear_levelling\libwear_levelling.a
+[87/236] Linking CXX static library esp-idf\espressif__freetype\output\libfreetype.a
+[88/236] Linking C static library esp-idf\espressif__esp_sccb_intf\libespressif__esp_sccb_intf.a
+[89/236] Linking C static library esp-idf\espressif__iot_eth\libespressif__iot_eth.a
+[90/236] Linking C static library esp-idf\spiffs\libspiffs.a
+[91/236] Linking C static library esp-idf\espressif__cjson\libespressif__cjson.a
+[92/236] Linking C static library esp-idf\espressif__dl_fft\libespressif__dl_fft.a
+[93/236] Linking C static library esp-idf\mqtt\libmqtt.a
+[94/236] Linking C static library esp-idf\lvgl__lvgl\liblvgl__lvgl.a
+[95/236] Building ASM object esp-idf/78__esp-wifi-connect/CMakeFiles/__idf_78__esp-wifi-connect.dir/__/__/wifi_configuration.html.S.obj
+[96/236] Linking C static library esp-idf\espressif__esp_jpeg\libespressif__esp_jpeg.a
+[97/236] Linking C static library esp-idf\espressif__esp-dsp\libespressif__esp-dsp.a
+[98/236] Building ASM object esp-idf/78__esp-wifi-connect/CMakeFiles/__idf_78__esp-wifi-connect.dir/__/__/wifi_configuration_done.html.S.obj
+[99/236] Linking C static library esp-idf\espressif__esp_io_expander\libespressif__esp_io_expander.a
+[100/236] Linking C static library esp-idf\espressif__esp_mmap_assets\libespressif__esp_mmap_assets.a
+[101/236] Linking C static library esp-idf\driver\libdriver.a
+[102/236] Linking C static library esp-idf\espressif__usb_host_uvc\libespressif__usb_host_uvc.a
+[103/236] Linking C static library esp-idf\espressif__iot_usbh_cdc\libespressif__iot_usbh_cdc.a
+[104/236] Linking C static library esp-idf\espressif__knob\libespressif__knob.a
+[105/236] Linking C static library esp-idf\esp_eth\libesp_eth.a
+[106/236] Linking C static library esp-idf\espressif__esp_cam_sensor\libespressif__esp_cam_sensor.a
+[107/236] Linking C static library esp-idf\console\libconsole.a
+[108/236] Linking C static library esp-idf\78__uart-eth-modem\lib78__uart-eth-modem.a
+[109/236] Linking C static library esp-idf\fatfs\libfatfs.a
+[110/236] Linking C static library esp-idf\78__esp-ml307\lib78__esp-ml307.a
+[111/236] Linking C static library esp-idf\78__xiaozhi-fonts\lib78__xiaozhi-fonts.a
+[112/236] Linking C static library esp-idf\espressif__esp_audio_codec\libespressif__esp_audio_codec.a
+[113/236] Linking C static library esp-idf\espressif__gmf_fft\libespressif__gmf_fft.a
+[114/236] Linking C static library esp-idf\espressif__esp-sr\libespressif__esp-sr.a
+[115/236] Linking C static library esp-idf\78__esp-wifi-connect\lib78__esp-wifi-connect.a
+[116/236] Performing configure step for 'bootloader'
+-- Component directory D:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_blockdev does not contain a CMakeLists.txt file. No component will be added
+-- Minimal build - OFF
+-- Building ESP-IDF components for target esp32s3
+-- ESP-TEE is currently supported only on the esp32c6;esp32h2;esp32c5 SoCs
+-- Project sdkconfig file D:/code/05-esp32/day08/xiaozhi-esp32/sdkconfig
+-- Compiler supported targets: xtensa-esp-elf
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Adding linker script D:/Espressif/.espressif/v5.5.5/esp-idf/components/soc/esp32s3/ld/esp32s3.peripherals.ld
+-- Bootloader project name: "bootloader" version: 1
+-- Adding linker script D:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ld
+-- Adding linker script D:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.api.ld
+-- Adding linker script D:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.bt_funcs.ld
+-- Adding linker script D:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.libgcc.ld
+-- Adding linker script D:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.wdt.ld
+-- Adding linker script D:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.version.ld
+-- Adding linker script D:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.libc.ld
+-- Adding linker script D:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.newlib.ld
+-- Adding linker script D:/Espressif/.espressif/v5.5.5/esp-idf/components/bootloader/subproject/main/ld/esp32s3/bootloader.rom.ld
+Traceback (most recent call last):
+  File "D:\Espressif\.espressif\v5.5.5\esp-idf\components\esp_rom\gen_gdbinit.py", line 72, in <module>
+    gdbinit_lines = generate_gdbinit_rom_add_symbols(target)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Espressif\.espressif\v5.5.5\esp-idf\components\esp_rom\gen_gdbinit.py", line 32, in generate_gdbinit_rom_add_symbols
+    raise EnvironmentError(
+OSError: ESP_ROM_ELF_DIR environment variable is not defined. Please try to run IDF "install" and "export" scripts.
+CMake Warning at D:/Espressif/.espressif/v5.5.5/esp-idf/tools/cmake/gdbinit.cmake:52 (message):
+  Error while generating esp_rom gdbinit
+Call Stack (most recent call first):
+  D:/Espressif/.espressif/v5.5.5/esp-idf/tools/cmake/project.cmake:356 (__generate_gdbinit)
+  D:/Espressif/.espressif/v5.5.5/esp-idf/tools/cmake/project.cmake:979 (__project_info)
+  CMakeLists.txt:71 (project)
+
+
+-- Components: bootloader bootloader_support efuse esp_app_format esp_bootloader_format esp_common esp_hw_support esp_rom esp_security esp_system esptool_py freertos hal log main micro-ecc newlib partition_table soc spi_flash xtensa
+-- Component paths: D:/Espressif/.espressif/v5.5.5/esp-idf/components/bootloader D:/Espressif/.espressif/v5.5.5/esp-idf/components/bootloader_support D:/Espressif/.espressif/v5.5.5/esp-idf/components/efuse D:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_app_format D:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_bootloader_format D:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_common D:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_hw_support D:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_rom D:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_security D:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_system D:/Espressif/.espressif/v5.5.5/esp-idf/components/esptool_py D:/Espressif/.espressif/v5.5.5/esp-idf/components/freertos D:/Espressif/.espressif/v5.5.5/esp-idf/components/hal D:/Espressif/.espressif/v5.5.5/esp-idf/components/log D:/Espressif/.espressif/v5.5.5/esp-idf/components/bootloader/subproject/main D:/Espressif/.espressif/v5.5.5/esp-idf/components/bootloader/subproject/components/micro-ecc D:/Espressif/.espressif/v5.5.5/esp-idf/components/newlib D:/Espressif/.espressif/v5.5.5/esp-idf/components/partition_table D:/Espressif/.espressif/v5.5.5/esp-idf/components/soc D:/Espressif/.espressif/v5.5.5/esp-idf/components/spi_flash D:/Espressif/.espressif/v5.5.5/esp-idf/components/xtensa
+-- Adding linker script D:/Espressif/.espressif/v5.5.5/esp-idf/components/bootloader/subproject/main/ld/esp32s3/bootloader.ld
+-- Configuring done (34.6s)
+-- Generating done (1.1s)
+-- Build files have been written to: D:/code/05-esp32/day08/xiaozhi-esp32/build/bootloader
+[117/236] Linking C static library esp-idf\espressif__esp_io_expander_tca9554\libespressif__esp_io_expander_tca9554.a
+[118/236] Linking C static library esp-idf\espressif__esp_io_expander_tca95xx_16bit\libespressif__esp_io_expander_tca95xx_16bit.a
+[119/236] Linking C static library esp-idf\espressif__i2c_bus\libespressif__i2c_bus.a
+[120/236] Linking C static library esp-idf\esp_lcd\libesp_lcd.a
+[121/236] Linking C static library esp-idf\espressif__touch_sensor_lowlevel\libespressif__touch_sensor_lowlevel.a
+[122/236] Linking C static library esp-idf\esp_adc\libesp_adc.a
+[123/236] Linking C static library esp-idf\esphome__esp-hub75\libesphome__esp-hub75.a
+[124/236] Linking C static library esp-idf\espressif__esp_video\libespressif__esp_video.a
+[125/236] Linking C static library esp-idf\espressif__esp32-camera\libespressif__esp32-camera.a
+[126/236] Linking C static library esp-idf\espressif__iot_usbh_rndis\libespressif__iot_usbh_rndis.a
+[127/236] Linking C static library esp-idf\espressif__led_strip\libespressif__led_strip.a
+[128/236] Linking C static library esp-idf\espressif2022__image_player\libespressif2022__image_player.a
+[129/236] Linking C static library esp-idf\txp666__otto-emoji-gif-component\libtxp666__otto-emoji-gif-component.a
+[130/236] Linking C static library esp-idf\waveshare__custom_io_expander_ch32v003\libwaveshare__custom_io_expander_ch32v003.a
+[131/236] Linking C static library esp-idf\wvirgil123__sscma_client\libwvirgil123__sscma_client.a
+[132/236] Linking C static library esp-idf\espressif__bq27220\libespressif__bq27220.a
+[133/236] Linking C static library esp-idf\m5stack__m5ioe1\libm5stack__m5ioe1.a
+[134/236] Linking C static library esp-idf\m5stack__m5pm1\libm5stack__m5pm1.a
+[135/236] Linking C static library esp-idf\espressif__esp_lcd_touch\libespressif__esp_lcd_touch.a
+[136/236] Linking C static library esp-idf\78__esp_lcd_nv3023\lib78__esp_lcd_nv3023.a
+[137/236] Linking C static library esp-idf\espressif__esp_lcd_co5300\libespressif__esp_lcd_co5300.a
+[138/236] Linking C static library esp-idf\espressif__esp_lcd_gc9a01\libespressif__esp_lcd_gc9a01.a
+[139/236] Linking C static library esp-idf\espressif__adc_battery_estimation\libespressif__adc_battery_estimation.a
+[140/236] Linking C static library esp-idf\espressif__button\libespressif__button.a
+[141/236] Linking C static library esp-idf\espressif__esp_lcd_ili9341\libespressif__esp_lcd_ili9341.a
+[142/236] Linking C static library esp-idf\espressif__esp_codec_dev\libespressif__esp_codec_dev.a
+[143/236] Linking C static library esp-idf\espressif__esp_lcd_panel_io_additions\libespressif__esp_lcd_panel_io_additions.a
+[144/236] Linking C static library esp-idf\espressif__esp_lcd_spd2010\libespressif__esp_lcd_spd2010.a
+[145/236] Linking C static library esp-idf\espressif__esp_lcd_st7701\libespressif__esp_lcd_st7701.a
+[146/236] Linking C static library esp-idf\espressif__esp_lcd_st77916\libespressif__esp_lcd_st77916.a
+[147/236] Linking C static library esp-idf\espressif__esp_lcd_st77922\libespressif__esp_lcd_st77922.a
+[148/236] Linking C static library esp-idf\espressif__esp_lcd_st7796\libespressif__esp_lcd_st7796.a
+[149/236] Linking C static library esp-idf\espressif__touch_button_sensor\libespressif__touch_button_sensor.a
+[150/236] Linking C static library esp-idf\espressif__touch_slider_sensor\libespressif__touch_slider_sensor.a
+[151/236] Linking C static library esp-idf\tny-robotics__sh1106-esp-idf\libtny-robotics__sh1106-esp-idf.a
+[152/236] Linking C static library esp-idf\espressif__esp_lcd_touch_cst816s\libespressif__esp_lcd_touch_cst816s.a
+[153/236] Linking C static library esp-idf\espressif__esp_lcd_axs15231b\libespressif__esp_lcd_axs15231b.a
+[154/236] Linking C static library esp-idf\espressif__esp_lcd_touch_ft5x06\libespressif__esp_lcd_touch_ft5x06.a
+[155/236] Linking C static library esp-idf\espressif__esp_lcd_touch_gt1151\libespressif__esp_lcd_touch_gt1151.a
+[156/236] Linking C static library esp-idf\espressif__esp_lcd_touch_gt911\libespressif__esp_lcd_touch_gt911.a
+[157/236] Linking C static library esp-idf\espressif__esp_lcd_touch_st7123\libespressif__esp_lcd_touch_st7123.a
+[158/236] Linking C static library esp-idf\waveshare__esp_lcd_sh8601\libwaveshare__esp_lcd_sh8601.a
+[159/236] Linking CXX static library esp-idf\espressif__esp_lvgl_port\liblvgl_port_lib.a
+[160/236] Linking C static library esp-idf\waveshare__esp_lcd_touch_cst9217\libwaveshare__esp_lcd_touch_cst9217.a
+[161/236] Linking C static library esp-idf\espressif2022__esp_emote_gfx\libespressif2022__esp_emote_gfx.a
+[162/236] Linking C static library esp-idf\espressif2022__esp_emote_expression\libespressif2022__esp_emote_expression.a
+[163/236] Generating ../../0.ogg.S
+[164/236] Generating ../../1.ogg.S
+[165/236] Generating ../../2.ogg.S
+[166/236] Generating ../../3.ogg.S
+[167/236] Generating ../../4.ogg.S
+[168/236] Generating ../../5.ogg.S
+[169/236] Generating ../../6.ogg.S
+[170/236] Generating ../../7.ogg.S
+[171/236] Generating ../../8.ogg.S
+[172/236] Generating ../../9.ogg.S
+[173/236] Generating ../../activation.ogg.S
+[174/236] Generating ../../err_pin.ogg.S
+[175/236] Generating ../../upgrade.ogg.S
+[176/236] Generating ../../err_reg.ogg.S
+[177/236] Generating ../../welcome.ogg.S
+[178/236] Generating ../../wificonfig.ogg.S
+[179/236] Generating ../../exclamation.ogg.S
+[180/236] Generating ../../low_battery.ogg.S
+[181/236] Generating ../../popup.ogg.S
+[182/236] Generating ../../success.ogg.S
+[183/236] Generating ../../vibration.ogg.S
+[184/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/audio/codecs/box_audio_codec.cc.obj
+[185/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/main.cc.obj
+[186/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/led/single_led.cc.obj
+[187/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/led/gpio_led.cc.obj
+[188/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/power_save_timer.cc.obj
+[189/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/led/circular_strip.cc.obj
+[190/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/display/display.cc.obj
+[191/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/protocols/websocket_protocol.cc.obj
+[192/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/dual_network_board.cc.obj
+[193/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/0.ogg.S.obj
+[194/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/1.ogg.S.obj
+[195/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/nt26_board.cc.obj
+[196/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/2.ogg.S.obj
+[197/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/3.ogg.S.obj
+[198/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/wifi_board.cc.obj
+[199/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/display/lvgl_display/lvgl_display.cc.obj
+[200/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/4.ogg.S.obj
+[201/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/5.ogg.S.obj
+[202/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/6.ogg.S.obj
+[203/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/audio/audio_service.cc.obj
+[204/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/7.ogg.S.obj
+[205/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/protocols/mqtt_protocol.cc.obj
+[206/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/8.ogg.S.obj
+[207/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/9.ogg.S.obj
+[208/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/activation.ogg.S.obj
+[209/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/err_pin.ogg.S.obj
+[210/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/err_reg.ogg.S.obj
+[211/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/upgrade.ogg.S.obj
+[212/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/welcome.ogg.S.obj
+[213/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/wificonfig.ogg.S.obj
+[214/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/exclamation.ogg.S.obj
+[215/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/assets.cc.obj
+[216/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/low_battery.ogg.S.obj
+[217/236] Performing build step for 'bootloader'
+[1/19] Generating project_elf_src_esp32s3.c
+[2/19] Linking C static library esp-idf\log\liblog.a
+[3/19] Building C object CMakeFiles/bootloader.elf.dir/project_elf_src_esp32s3.c.obj
+[4/19] Linking C static library esp-idf\esp_rom\libesp_rom.a
+[5/19] Linking C static library esp-idf\esp_common\libesp_common.a
+[6/19] Linking C static library esp-idf\esp_hw_support\libesp_hw_support.a
+[7/19] Linking C static library esp-idf\esp_system\libesp_system.a
+[8/19] Linking C static library esp-idf\efuse\libefuse.a
+[9/19] Linking C static library esp-idf\bootloader_support\libbootloader_support.a
+[10/19] Linking C static library esp-idf\esp_bootloader_format\libesp_bootloader_format.a
+[11/19] Linking C static library esp-idf\spi_flash\libspi_flash.a
+[12/19] Linking C static library esp-idf\hal\libhal.a
+[13/19] Linking C static library esp-idf\micro-ecc\libmicro-ecc.a
+[14/19] Linking C static library esp-idf\soc\libsoc.a
+[15/19] Linking C static library esp-idf\xtensa\libxtensa.a
+[16/19] Linking C static library esp-idf\main\libmain.a
+[17/19] Linking C executable bootloader.elf
+[18/19] Generating binary image from built executable
+esptool.py v4.12.dev1
+Creating esp32s3 image...
+Merged 2 ELF sections
+Successfully created esp32s3 image.
+Generated D:/code/05-esp32/day08/xiaozhi-esp32/build/bootloader/bootloader.bin
+[19/19] C:\Windows\system32\cmd.exe /C "cd /D D:\code\05-esp32\day08\xiaozhi-esp32\build\bootloader\esp-idf\esptool_py && D:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe D:/Espressif/.espressif/v5.5.5/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 D:/code/05-esp32/day08/xiaozhi-esp32/build/bootloader/bootloader.bin"
+Bootloader binary size 0x3ab0 bytes. 0x4550 bytes (54%) free.
+[218/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/popup.ogg.S.obj
+[219/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/success.ogg.S.obj
+[220/236] Building ASM object esp-idf/main/CMakeFiles/__idf_main.dir/__/__/vibration.ogg.S.obj
+[221/236] No install step for 'bootloader'
+[222/236] Completed 'bootloader'
+[223/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/mcp_server.cc.obj
+[224/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/application.cc.obj
+[225/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/audio/engines/afe_audio_engine.cc.obj
+FAILED: esp-idf/main/CMakeFiles/__idf_main.dir/audio/engines/afe_audio_engine.cc.obj 
+C:\Espressif\tools\xtensa-esp-elf\esp-14.2.0_20260121\xtensa-esp-elf\bin\xtensa-esp32s3-elf-g++.exe -DBOARD_MANUFACTURER=\"\" -DBOARD_NAME=\"gec-esp32s3-board\" -DBOARD_TYPE=\"gec-esp32s3-board\" -DBUILTIN_ICON_FONT=font_material_symbols_20_4 -DBUILTIN_TEXT_FONT=font_noto_sans_basic_20_4 -DCJSON_CIRCULAR_LIMIT=10000 -DCJSON_NESTING_LIMIT=1000 -DESP_PLATFORM -DIDF_VER=\"v5.5.5\" -DLV_CONF_INCLUDE_SIMPLE -DLV_LVGL_H_INCLUDE_SIMPLE -DMBEDTLS_CONFIG_FILE=\"mbedtls/esp_config.h\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -DTEXT_FONT_BPP=4 -DTEXT_FONT_SIZE=20 -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -ID:/code/05-esp32/day08/xiaozhi-esp32/build/config -ID:/code/05-esp32/day08/xiaozhi-esp32/main -ID:/code/05-esp32/day08/xiaozhi-esp32/main/display -ID:/code/05-esp32/day08/xiaozhi-esp32/main/display/lvgl_display -ID:/code/05-esp32/day08/xiaozhi-esp32/main/display/lvgl_display/jpg -ID:/code/05-esp32/day08/xiaozhi-esp32/main/audio -ID:/code/05-esp32/day08/xiaozhi-esp32/main/audio/demuxer -ID:/code/05-esp32/day08/xiaozhi-esp32/main/protocols -ID:/code/05-esp32/day08/xiaozhi-esp32/main/boards/common -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/newlib/platform_include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/freertos/config/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/freertos/config/include/freertos -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/freertos/config/xtensa/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/freertos/FreeRTOS-Kernel/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/freertos/esp_additions/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_hw_support/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_hw_support/include/soc -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_hw_support/include/soc/esp32s3 -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_hw_support/dma/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_hw_support/ldo/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_hw_support/debug_probe/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_hw_support/mspi_timing_tuning/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_hw_support/mspi_timing_tuning/tuning_scheme_impl/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_hw_support/power_supply/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_hw_support/port/esp32s3/. -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_hw_support/port/esp32s3/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_hw_support/mspi_timing_tuning/port/esp32s3/. -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_hw_support/mspi_timing_tuning/port/esp32s3/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/heap/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/heap/tlsf -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/log/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/soc/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/soc/esp32s3 -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/soc/esp32s3/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/soc/esp32s3/register -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/hal/platform_port/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/hal/esp32s3/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/hal/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_rom/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_rom/esp32s3/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_rom/esp32s3/include/esp32s3 -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_rom/esp32s3 -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_common/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_system/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_system/port/soc -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_system/port/include/private -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/xtensa/esp32s3/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/xtensa/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/xtensa/deprecated_include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_timer/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/lwip/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/lwip/include/apps -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/lwip/include/apps/sntp -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/lwip/lwip/src/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/lwip/port/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/lwip/port/freertos/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/lwip/port/esp32xx/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/lwip/port/esp32xx/include/arch -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/lwip/port/esp32xx/include/sys -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__bq27220 -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/driver/deprecated -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/driver/i2c/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/driver/touch_sensor/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/driver/twai/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/driver/touch_sensor/esp32s3/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_pm/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_ringbuf/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_gpio/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_pcnt/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_gptimer/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_spi/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_mcpwm/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_ana_cmpr/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_i2s/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_sdmmc/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/sdmmc/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_sdspi/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_sdio/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_dac/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_rmt/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_tsens/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_sdm/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_i2c/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_uart/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/vfs/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_ledc/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_parlio/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_usb_serial_jtag/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_twai/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__i2c_bus/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_psram/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_psram/device/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_psram/xip_impl/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_netif/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_event/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_eth/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_jpeg/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_ppa/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_app_format/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/app_update/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/bootloader_support/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/bootloader_support/bootloader_flash/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_bootloader_format/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_partition/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/spi_flash/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/mbedtls/port/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/mbedtls/mbedtls/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/mbedtls/mbedtls/library -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/mbedtls/esp_crt_bundle/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/mbedtls/mbedtls/3rdparty/everest/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/mbedtls/mbedtls/3rdparty/p256-m -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/mbedtls/mbedtls/3rdparty/p256-m/p256-m -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/console -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_vfs_console/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/efuse/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/efuse/esp32s3/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_wifi/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_wifi/include/local -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_wifi/wifi_apps/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_wifi/wifi_apps/nan_app/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_phy/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_phy/esp32s3/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/fatfs/diskio -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/fatfs/src -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/fatfs/vfs -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/wear_levelling/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__xiaozhi-fonts/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__esp-ml307/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp-tls -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp-tls/esp-tls-crypto -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/pthread/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/mqtt/esp-mqtt/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/tcp_transport/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__esp-wifi-connect/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_http_server/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/http_parser -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/nvs_flash/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/json/cJSON -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__esp_lcd_nv3023/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_lcd/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_lcd/interface -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_lcd/rgb/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__uart-eth-modem/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_mm/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__iot_eth/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__iot_eth/interface -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/78__uart-uhci/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/esphome__esp-hub75/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/esphome__esp-hub75/src -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__adc_battery_estimation/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_adc/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_adc/interface -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_adc/esp32s3/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_adc/deprecated/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__bmi270_sensor/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__button/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__button/interface -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp-sr/esp-tts/esp_tts_chinese/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp-sr/include/esp32s3 -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp-sr/src/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/spiffs/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__cjson/cJSON -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp32-camera/driver/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp32-camera/conversions/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_jpeg/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_audio_codec/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_audio_codec/include/decoder -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_audio_codec/include/decoder/impl -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_audio_codec/include/encoder -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_audio_codec/include/encoder/impl -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_audio_codec/include/simple_dec -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_audio_effects/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__gmf_fft/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_codec_dev/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_codec_dev/interface -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_codec_dev/device/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_image_effects/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_io_expander_tca9554/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_io_expander/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_io_expander_tca95xx_16bit/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_lcd_axs15231b/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_lcd_touch/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_lcd_co5300/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_lcd_gc9a01/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_lcd_ili9341/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_lcd_panel_io_additions/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_lcd_spd2010/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_lcd_st7701/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_lcd_st77916/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_lcd_st77922/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_lcd_st7796/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_lcd_touch_cst816s/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_lcd_touch_ft5x06/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_lcd_touch_gt1151/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_lcd_touch_gt911/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_lcd_touch_st7123/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_lvgl_port/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/lvgl__lvgl -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/lvgl__lvgl/src -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/lvgl__lvgl/examples -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/lvgl__lvgl/demos -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_mmap_assets/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_new_jpeg/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_video/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_cam/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_cam/interface -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_cam/dvp/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_isp/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_cam_sensor/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_sccb_intf/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_sccb_intf/interface -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_sccb_intf/sccb_i2c/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__iot_usbh_rndis/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__iot_usbh_cdc -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__iot_usbh_cdc/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/usb/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__knob/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__led_strip/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__led_strip/interface -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__touch_button_sensor/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__touch_sensor_lowlevel/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_touch_sens/include -ID:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_driver_touch_sens/hw_ver2/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__touch_slider_sensor/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif2022__esp_emote_expression/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif2022__esp_emote_gfx/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif2022__image_player/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/m5stack__m5ioe1/src -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/m5stack__m5pm1/src -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/tny-robotics__sh1106-esp-idf/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/txp666__otto-emoji-gif-component/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/waveshare__custom_io_expander_ch32v003/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/waveshare__esp_lcd_sh8601/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/waveshare__esp_lcd_touch_cst9217/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/wvirgil123__sscma_client/include -ID:/code/05-esp32/day08/xiaozhi-esp32/managed_components/wvirgil123__sscma_client/interface @"D:/code/05-esp32/day08/xiaozhi-esp32/build/toolchain/cxxflags" -std=gnu++20 -fdiagnostics-color=always -Wno-missing-field-initializers -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror=all -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=D:/code/05-esp32/day08/xiaozhi-esp32=. -fmacro-prefix-map=D:/Espressif/.espressif/v5.5.5/esp-idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu++2b -fexceptions -fuse-cxa-atexit -DI2C_BUS_VER_MAJOR=1 -DI2C_BUS_VER_MINOR=5 -DI2C_BUS_VER_PATCH=2 -DESP_LCD_NV3023_VER_MAJOR=1 -DESP_LCD_NV3023_VER_MINOR=0 -DESP_LCD_NV3023_VER_PATCH=1 -DIOT_ETH_VER_MAJOR=0 -DIOT_ETH_VER_MINOR=1 -DIOT_ETH_VER_PATCH=0 -DADC_BATTERY_ESTIMATION_VER_MAJOR=0 -DADC_BATTERY_ESTIMATION_VER_MINOR=2 -DADC_BATTERY_ESTIMATION_VER_PATCH=2 -DBUTTON_VER_MAJOR=4 -DBUTTON_VER_MINOR=2 -DBUTTON_VER_PATCH=0 -DESP_LCD_AXS15231B_VER_MAJOR=2 -DESP_LCD_AXS15231B_VER_MINOR=1 -DESP_LCD_AXS15231B_VER_PATCH=0 -DESP_LCD_CO5300_VER_MAJOR=2 -DESP_LCD_CO5300_VER_MINOR=1 -DESP_LCD_CO5300_VER_PATCH=0 -DESP_LCD_GC9A01_VER_MAJOR=2 -DESP_LCD_GC9A01_VER_MINOR=0 -DESP_LCD_GC9A01_VER_PATCH=4 -DESP_LCD_ILI9341_VER_MAJOR=2 -DESP_LCD_ILI9341_VER_MINOR=0 -DESP_LCD_ILI9341_VER_PATCH=2 -DESP_LCD_PANEL_IO_ADDITIONS_VER_MAJOR=1 -DESP_LCD_PANEL_IO_ADDITIONS_VER_MINOR=0 -DESP_LCD_PANEL_IO_ADDITIONS_VER_PATCH=1 -DESP_LCD_SPD2010_VER_MAJOR=2 -DESP_LCD_SPD2010_VER_MINOR=0 -DESP_LCD_SPD2010_VER_PATCH=0 -DESP_LCD_ST7701_VER_MAJOR=2 -DESP_LCD_ST7701_VER_MINOR=0 -DESP_LCD_ST7701_VER_PATCH=2 -DESP_LCD_ST77916_VER_MAJOR=2 -DESP_LCD_ST77916_VER_MINOR=0 -DESP_LCD_ST77916_VER_PATCH=2 -DESP_LCD_ST77922_VER_MAJOR=2 -DESP_LCD_ST77922_VER_MINOR=0 -DESP_LCD_ST77922_VER_PATCH=2 -DESP_LCD_ST7796_VER_MAJOR=1 -DESP_LCD_ST7796_VER_MINOR=3 -DESP_LCD_ST7796_VER_PATCH=5 -DESP_LCD_TOUCH_ST7123_VER_MAJOR=1 -DESP_LCD_TOUCH_ST7123_VER_MINOR=0 -DESP_LCD_TOUCH_ST7123_VER_PATCH=2 -DESP_MMAP_ASSETS_VER_MAJOR=1 -DESP_MMAP_ASSETS_VER_MINOR=4 -DESP_MMAP_ASSETS_VER_PATCH=0 -DESP_VIDEO_VER_MAJOR=2 -DESP_VIDEO_VER_MINOR=4 -DESP_VIDEO_VER_PATCH=1 -DESP_CAM_SENSOR_VER_MAJOR=2 -DESP_CAM_SENSOR_VER_MINOR=4 -DESP_CAM_SENSOR_VER_PATCH=0 -DIOT_USBH_RNDIS_VER_MAJOR=0 -DIOT_USBH_RNDIS_VER_MINOR=3 -DIOT_USBH_RNDIS_VER_PATCH=1 -DIOT_USBH_CDC_VER_MAJOR=3 -DIOT_USBH_CDC_VER_MINOR=1 -DIOT_USBH_CDC_VER_PATCH=0 -DKNOB_VER_MAJOR=1 -DKNOB_VER_MINOR=1 -DKNOB_VER_PATCH=0 -DTOUCH_BUTTON_SENSOR_VER_MAJOR=0 -DTOUCH_BUTTON_SENSOR_VER_MINOR=2 -DTOUCH_BUTTON_SENSOR_VER_PATCH=2 -DTOUCH_SENSOR_LOWLEVEL_VER_MAJOR=0 -DTOUCH_SENSOR_LOWLEVEL_VER_MINOR=9 -DTOUCH_SENSOR_LOWLEVEL_VER_PATCH=1 -DESP_EMOTE_EXPRESSION_VER_MAJOR=1 -DESP_EMOTE_EXPRESSION_VER_MINOR=0 -DESP_EMOTE_EXPRESSION_VER_PATCH=2 -DESP_LCD_SH8601_VER_MAJOR=1 -DESP_LCD_SH8601_VER_MINOR=0 -DESP_LCD_SH8601_VER_PATCH=2 -MD -MT esp-idf/main/CMakeFiles/__idf_main.dir/audio/engines/afe_audio_engine.cc.obj -MF esp-idf\main\CMakeFiles\__idf_main.dir\audio\engines\afe_audio_engine.cc.obj.d -o esp-idf/main/CMakeFiles/__idf_main.dir/audio/engines/afe_audio_engine.cc.obj -c D:/code/05-esp32/day08/xiaozhi-esp32/main/audio/engines/afe_audio_engine.cc
+D:/code/05-esp32/day08/xiaozhi-esp32/main/audio/engines/afe_audio_engine.cc: In member function 'virtual void AfeAudioEngine::EnableWakeWordDetection(bool)':
+D:/code/05-esp32/day08/xiaozhi-esp32/main/audio/engines/afe_audio_engine.cc:237:7: error: 'else' without a previous 'if'
+  237 |     } else {
+      |       ^~~~
+[226/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/sleep_timer.cc.obj
+[227/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/audio/wake_words/custom_wake_word.cc.obj
+[228/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/common/rndis_board.cc.obj
+[229/236] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/boards/gec-esp32s3-board/gec_esp32s3_board.cc.obj
+ninja: build stopped: subcommand failed.

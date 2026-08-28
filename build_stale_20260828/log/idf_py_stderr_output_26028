@@ -1,0 +1,37 @@
+Command: ninja all
+ninja: error: remove(esp-idf\lwip\CMakeFiles\__idf_lwip.dir\lwip\src\api\if_api.c.obj.d): Access is denied.
+
+ninja: error: remove(esp-idf\lwip\CMakeFiles\__idf_lwip.dir\lwip\src\api\netbuf.c.obj.d): Access is denied.
+
+ninja: error: remove(esp-idf\lwip\CMakeFiles\__idf_lwip.dir\lwip\src\api\netdb.c.obj.d): Access is denied.
+
+ninja: error: remove(esp-idf\lwip\CMakeFiles\__idf_lwip.dir\lwip\src\api\netifapi.c.obj.d): Access is denied.
+
+ninja: error: remove(esp-idf\lwip\CMakeFiles\__idf_lwip.dir\lwip\src\core\dns.c.obj.d): Access is denied.
+
+ninja: error: remove(esp-idf\lwip\CMakeFiles\__idf_lwip.dir\lwip\src\api\tcpip.c.obj.d): Access is denied.
+
+ninja: error: remove(esp-idf\lwip\CMakeFiles\__idf_lwip.dir\lwip\src\core\init.c.obj.d): Access is denied.
+
+ninja: error: remove(esp-idf\lwip\CMakeFiles\__idf_lwip.dir\lwip\src\apps\sntp\sntp.c.obj.d): Access is denied.
+
+ninja: error: remove(esp-idf\lwip\CMakeFiles\__idf_lwip.dir\lwip\src\core\ip.c.obj.d): Access is denied.
+
+ninja: error: remove(esp-idf\lwip\CMakeFiles\__idf_lwip.dir\lwip\src\api\sockets.c.obj.d): Access is denied.
+
+ninja: error: remove(esp-idf\lwip\CMakeFiles\__idf_lwip.dir\lwip\src\core\mem.c.obj.d): Access is denied.
+
+ninja: error: remove(esp-idf\lwip\CMakeFiles\__idf_lwip.dir\lwip\src\apps\netbiosns\netbiosns.c.obj.d): Access is denied.
+
+ninja: error: remove(esp-idf\lwip\CMakeFiles\__idf_lwip.dir\lwip\src\core\def.c.obj.d): Access is denied.
+
+ninja: error: remove(esp-idf\lwip\CMakeFiles\__idf_lwip.dir\lwip\src\core\inet_chksum.c.obj.d): Access is denied.
+
+ninja: error: remove(esp-idf\lwip\CMakeFiles\__idf_lwip.dir\lwip\src\core\memp.c.obj.d): Access is denied.
+
+ninja: error: remove(esp-idf\lwip\CMakeFiles\__idf_lwip.dir\lwip\src\core\netif.c.obj.d): Access is denied.
+
+ninja: error: remove(esp-idf\lwip\CMakeFiles\__idf_lwip.dir\lwip\src\core\pbuf.c.obj.d): Access is denied.
+
+ninja: error: remove(esp-idf\lwip\CMakeFiles\__idf_lwip.dir\lwip\src\core\raw.c.obj.d): Access is denied.
+

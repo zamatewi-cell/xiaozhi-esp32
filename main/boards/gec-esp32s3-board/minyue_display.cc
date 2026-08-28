@@ -71,39 +71,12 @@ void MinyueDisplay::SetupUI() {
     minyue_image_ = lv_image_create(emoji_box_);
     base_sprite_ = &minyue_idle;
     lv_image_set_src(minyue_image_, base_sprite_);
+    // Setup stable center image rendering without high-frequency reflow
     lv_obj_center(minyue_image_);
-
-    StartBreathing();
-
-    // Control center drawer (hidden above the top edge).
-    control_center_ = lv_obj_create(lv_screen_active());
-    lv_obj_set_size(control_center_, LV_HOR_RES, 150);
-    lv_obj_set_style_radius(control_center_, 0, 0);
-    lv_obj_set_style_bg_opa(control_center_, LV_OPA_70, 0);
-    lv_obj_set_style_bg_color(control_center_, lv_color_hex(0x1a1a2e), 0);
-    lv_obj_set_style_border_width(control_center_, 0, 0);
-    lv_obj_set_style_text_color(control_center_, lv_color_white(), 0);
-    lv_obj_align(control_center_, LV_ALIGN_TOP_MID, 0, -150);
-
-    // Touch interaction on the whole screen.
-    lv_obj_add_flag(lv_screen_active(), LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_add_event_cb(lv_screen_active(), OnTouchEvent, LV_EVENT_PRESSED, this);
-    lv_obj_add_event_cb(lv_screen_active(), OnTouchEvent, LV_EVENT_PRESSING, this);
-    lv_obj_add_event_cb(lv_screen_active(), OnTouchEvent, LV_EVENT_RELEASED, this);
 }
 
 void MinyueDisplay::StartBreathing() {
-    lv_anim_init(&breathing_anim_);
-    lv_anim_set_var(&breathing_anim_, minyue_image_);
-    lv_anim_set_values(&breathing_anim_, -kBreathingAmplitudePx, kBreathingAmplitudePx);
-    lv_anim_set_duration(&breathing_anim_, kBreathingHalfPeriodMs);
-    lv_anim_set_playback_duration(&breathing_anim_, kBreathingHalfPeriodMs);
-    lv_anim_set_repeat_count(&breathing_anim_, LV_ANIM_REPEAT_INFINITE);
-    lv_anim_set_path_cb(&breathing_anim_, lv_anim_path_ease_in_out);
-    lv_anim_set_exec_cb(&breathing_anim_, [](void* obj, int32_t value) {
-        lv_obj_set_y(static_cast<lv_obj_t*>(obj), value);
-    });
-    lv_anim_start(&breathing_anim_);
+    // Breathing animation disabled temporarily to eliminate SPI tearing/flickering
 }
 
 void MinyueDisplay::ShowSprite(const void* sprite) {

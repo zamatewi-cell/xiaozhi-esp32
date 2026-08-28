@@ -1,0 +1,2 @@
+"--specs=D:/code/05-esp32/day08/xiaozhi-esp32/build/bootloader/specs/nano.specs"
+-nostartfiles

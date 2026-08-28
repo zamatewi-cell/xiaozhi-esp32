@@ -1,0 +1,21 @@
+Command: cmake -G Ninja -DPYTHON_DEPS_CHECKED=1 -DPYTHON=C:\Espressif\tools\python\v5.5.5\venv\Scripts\python.exe -DESP_PLATFORM=1 -DCCACHE_ENABLE=1 D:\code\05-esp32\day08\xiaozhi-esp32
+-- Component directory D:/Espressif/.espressif/v5.5.5/esp-idf/components/esp_blockdev does not contain a CMakeLists.txt file. No component will be added
+-- Minimal build - ON
+-- ccache will be used for faster recompilation
+-- Building ESP-IDF components for target esp32s3
+NOTICE: Manifest files have changed, solving dependencies.
+NOTICE: Skipping optional dependency: espressif/esp_lcd_jd9365
+NOTICE: Skipping optional dependency: waveshare/esp_lcd_hx8394
+NOTICE: Skipping optional dependency: waveshare/esp_lcd_st7703
+NOTICE: Skipping optional dependency: espressif/esp_lcd_ili9881c
+NOTICE: Skipping optional dependency: espressif/esp_lcd_ek79007
+NOTICE: Skipping optional dependency: espressif/esp_hosted
+NOTICE: Skipping optional dependency: espressif/esp_wifi_remote
+NOTICE: Skipping optional dependency: espfriends/servo_dog_ctrl
+NOTICE: Skipping optional dependency: kevincoooool/esp_lcd_st7102
+NOTICE: Skipping optional dependency: espressif/mqtt
+...NOTICE: Skipping optional dependency: espressif/cjson
+................................................................NOTICE: Skipping optional dependency: espressif/esp_h264
+NOTICE: Skipping optional dependency: espressif/esp_ipa
+..NOTICE: Skipping optional dependency: espressif/usb
+...................................................................................................................................................................-- Configuring incomplete, errors occurred!

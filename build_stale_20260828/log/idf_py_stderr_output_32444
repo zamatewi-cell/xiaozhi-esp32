@@ -1,0 +1,28 @@
+Command: cmake -G Ninja -DPYTHON_DEPS_CHECKED=1 -DPYTHON=D:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe -DESP_PLATFORM=1 -DCCACHE_ENABLE=1 D:\code\05-esp32\day08\xiaozhi-esp32
+CMake Error at D:/Espressif/.espressif/v5.5.5/esp-idf/tools/cmake/toolchain-esp32s3.cmake:2 (include):
+  include could not find requested file:
+
+    D:\Espressif\frameworks\esp-idf-v5.5.3/tools/cmake/toolchain.cmake
+Call Stack (most recent call first):
+  build/CMakeFiles/3.30.2/CMakeSystem.cmake:6 (include)
+  D:/Espressif/frameworks/esp-idf-v5.5.3/tools/cmake/project.cmake:590 (__project)
+  CMakeLists.txt:13 (project)
+
+
+CMake Error at D:/Espressif/frameworks/esp-idf-v5.5.3/tools/cmake/tool_version_check.cmake:36 (message):
+  
+
+  Tool doesn't match supported version from list ['esp-14.2.0_20251107']:
+  C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-gcc.exe
+
+
+  Please try to run 'idf.py fullclean' to solve it.
+
+Call Stack (most recent call first):
+  D:/Espressif/frameworks/esp-idf-v5.5.3/components/esp_common/project_include.cmake:10 (check_expected_tool_version)
+  D:/Espressif/frameworks/esp-idf-v5.5.3/tools/cmake/build.cmake:469 (include)
+  D:/Espressif/frameworks/esp-idf-v5.5.3/tools/cmake/build.cmake:720 (__build_process_project_includes)
+  D:/Espressif/frameworks/esp-idf-v5.5.3/tools/cmake/project.cmake:741 (idf_build_process)
+  CMakeLists.txt:13 (project)
+
+

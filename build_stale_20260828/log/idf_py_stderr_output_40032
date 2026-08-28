@@ -1,0 +1,19 @@
+Command: cmake -G Ninja -DPYTHON_DEPS_CHECKED=1 -DPYTHON=D:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe -DESP_PLATFORM=1 -DCCACHE_ENABLE=0 D:\code\05-esp32\day08\xiaozhi-esp32
+D:/code/05-esp32/day08/xiaozhi-esp32/managed_components/espressif__esp_codec_dev/Kconfig:4: warning: ESP_IDF_VERSION has 'option env="ESP_IDF_VERSION"', but the environment variable ESP_IDF_VERSION is not set
+78/esp_wifi_connect: IDF_VERSION_MAJOR is 5
+78/esp_wifi_connect: idf_component_register for v5 used
+Traceback (most recent call last):
+  File "D:\Espressif\.espressif\v5.5.5\esp-idf\components\esp_rom\gen_gdbinit.py", line 72, in <module>
+    gdbinit_lines = generate_gdbinit_rom_add_symbols(target)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Espressif\.espressif\v5.5.5\esp-idf\components\esp_rom\gen_gdbinit.py", line 32, in generate_gdbinit_rom_add_symbols
+    raise EnvironmentError(
+OSError: ESP_ROM_ELF_DIR environment variable is not defined. Please try to run IDF "install" and "export" scripts.
+CMake Warning at D:/Espressif/.espressif/v5.5.5/esp-idf/tools/cmake/gdbinit.cmake:52 (message):
+  Error while generating esp_rom gdbinit
+Call Stack (most recent call first):
+  D:/Espressif/.espressif/v5.5.5/esp-idf/tools/cmake/project.cmake:356 (__generate_gdbinit)
+  D:/Espressif/.espressif/v5.5.5/esp-idf/tools/cmake/project.cmake:979 (__project_info)
+  CMakeLists.txt:13 (project)
+
+
