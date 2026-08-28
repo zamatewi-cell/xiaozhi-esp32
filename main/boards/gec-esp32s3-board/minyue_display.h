@@ -37,6 +37,7 @@ public:
     void SetGaze(float nx);
 
 private:
+    lv_obj_t* bg_image_ = nullptr;
     lv_obj_t* minyue_image_ = nullptr;
     lv_anim_t breathing_anim_;
 

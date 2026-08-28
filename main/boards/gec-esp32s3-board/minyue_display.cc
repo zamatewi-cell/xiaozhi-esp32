@@ -94,19 +94,26 @@ void MinyueDisplay::SetupUI() {
 
     DisplayLockGuard lock(this);
 
-    minyue_image_ = lv_image_create(emoji_box_);
+    // 1. 设置底层 480x320 全屏海景书房壁纸
+    bg_image_ = lv_image_create(lv_screen_active());
+    lv_image_set_src(bg_image_, &minyue_bg);
+    lv_obj_center(bg_image_);
+    lv_obj_send_to_back(bg_image_);
+
+    // 2. 前景桌面垫位置放置紧凑增量动态桌宠 (220x200)
+    minyue_image_ = lv_image_create(lv_screen_active());
     current_anim_frames_ = minyue_idle_frames;
     current_frame_count_ = minyue_idle_frame_count;
     current_frame_idx_ = 0;
     lv_image_set_src(minyue_image_, current_anim_frames_[0]);
-    lv_obj_center(minyue_image_);
+    lv_obj_set_pos(minyue_image_, MINYUE_BOX_X, MINYUE_BOX_Y);
 
-    // 启动 8fps (125ms) 平滑序列帧动态播放
-    anim_timer_ = lv_timer_create(OnAnimTimer, 125, this);
+    // 启动 200ms 平滑序列帧动态播放
+    anim_timer_ = lv_timer_create(OnAnimTimer, 200, this);
 
     // 开启全屏与组件触摸监听
     lv_obj_add_flag(lv_screen_active(), LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_add_flag(container_, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_flag(bg_image_, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_flag(minyue_image_, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_event_cb(lv_screen_active(), OnTouchEvent, LV_EVENT_ALL, this);
     lv_obj_add_event_cb(minyue_image_, OnTouchEvent, LV_EVENT_ALL, this);
