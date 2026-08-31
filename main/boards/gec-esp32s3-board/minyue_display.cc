@@ -14,8 +14,8 @@
 static constexpr int kBreathingAmplitudePx = 3;
 static constexpr uint32_t kBreathingHalfPeriodMs = 1250;
 
-// Touch hit-test zones (screen is 480x320 landscape).
-static constexpr int16_t kPettingZoneMaxY = 160;    // 摸头区域: y <= 160
+// Touch hit-test zones (screen is 480x320 landscape, character sits at Y=75..255).
+static constexpr int16_t kPettingZoneMaxY = 150;    // 摸头区域: y <= 150 (头部上半区)
 static constexpr int16_t kSwipeDownStartMaxY = 60;  // 下滑起点: y < 60
 static constexpr int16_t kSwipeDownDistance = 90;   // 下滑距离阈值
 static constexpr uint32_t kPettingRevertMs = 2500;  // 摸头松手回弹延时 (2500ms)
@@ -89,23 +89,54 @@ void MinyueDisplay::SetupUI() {
 
     DisplayLockGuard lock(this);
 
-    // 1. 设置底层 480x320 全屏海景书房壁纸
-    bg_image_ = lv_image_create(lv_screen_active());
+    auto screen = lv_screen_active();
+
+    // 1. 将系统默认的白色/纯色背景容器设为完全透明，让全屏壁纸透出来
+    lv_obj_set_style_bg_opa(screen, LV_OPA_TRANSP, 0);
+    if (container_ != nullptr) {
+        lv_obj_set_style_bg_opa(container_, LV_OPA_TRANSP, 0);
+    }
+    if (content_ != nullptr) {
+        lv_obj_set_style_bg_opa(content_, LV_OPA_TRANSP, 0);
+    }
+    if (emoji_box_ != nullptr) {
+        lv_obj_add_flag(emoji_box_, LV_OBJ_FLAG_HIDDEN);
+    }
+    if (emoji_label_ != nullptr) {
+        lv_obj_add_flag(emoji_label_, LV_OBJ_FLAG_HIDDEN);
+    }
+    if (emoji_image_ != nullptr) {
+        lv_obj_add_flag(emoji_image_, LV_OBJ_FLAG_HIDDEN);
+    }
+
+    // 2. 设置底层 480x320 全屏海景书房壁纸
+    bg_image_ = lv_image_create(screen);
     lv_image_set_src(bg_image_, &minyue_bg);
-    lv_obj_center(bg_image_);
+    lv_obj_set_pos(bg_image_, 0, 0);
     lv_obj_move_background(bg_image_);
 
-    // 2. 前景桌面垫位置放置 10-fps 细腻 GIF 动态桌宠 (200x180)
-    minyue_image_ = lv_image_create(lv_screen_active());
+    // 3. 前景桌面垫位置放置 10-fps 细腻 GIF 动态桌宠 (200x180，位于 Y=75 避免遮挡底栏)
+    minyue_image_ = lv_image_create(screen);
     lv_obj_set_pos(minyue_image_, MINYUE_BOX_X, MINYUE_BOX_Y);
     base_gif_dsc_ = &minyue_idle_gif;
     PlayGif(base_gif_dsc_);
 
-    // 开启全屏与组件触摸监听
-    lv_obj_add_flag(lv_screen_active(), LV_OBJ_FLAG_CLICKABLE);
+    // 4. 保证顶部状态栏 (Wi-Fi/电量) 与底部提示栏浮于最上层，清晰可见且不被遮挡
+    if (top_bar_ != nullptr) {
+        lv_obj_move_foreground(top_bar_);
+    }
+    if (status_bar_ != nullptr) {
+        lv_obj_move_foreground(status_bar_);
+    }
+    if (bottom_bar_ != nullptr) {
+        lv_obj_move_foreground(bottom_bar_);
+    }
+
+    // 5. 开启全屏与组件触摸监听
+    lv_obj_add_flag(screen, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_flag(bg_image_, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_flag(minyue_image_, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_add_event_cb(lv_screen_active(), OnTouchEvent, LV_EVENT_ALL, this);
+    lv_obj_add_event_cb(screen, OnTouchEvent, LV_EVENT_ALL, this);
     lv_obj_add_event_cb(minyue_image_, OnTouchEvent, LV_EVENT_ALL, this);
 }
 

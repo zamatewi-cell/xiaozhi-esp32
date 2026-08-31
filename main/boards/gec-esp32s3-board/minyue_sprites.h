@@ -5,7 +5,7 @@
 #include <lvgl.h>
 
 #define MINYUE_BOX_X 140
-#define MINYUE_BOX_Y 120
+#define MINYUE_BOX_Y 75
 #define MINYUE_BOX_W 200
 #define MINYUE_BOX_H 180
 
