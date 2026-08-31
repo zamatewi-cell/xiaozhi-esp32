@@ -15,11 +15,11 @@ static constexpr int kBreathingAmplitudePx = 3;
 static constexpr uint32_t kBreathingHalfPeriodMs = 1250;
 
 // Touch hit-test zones (screen is 480x320 landscape).
-static constexpr int16_t kPettingZoneMaxY = 120;    // 摸头: y <= 120
-static constexpr int16_t kPokingZoneMaxY = 220;     // 戳脸: 120 < y <= 220
+static constexpr int16_t kPettingZoneMaxY = 160;    // 摸头区域: y <= 160
 static constexpr int16_t kSwipeDownStartMaxY = 60;  // 下滑起点: y < 60
 static constexpr int16_t kSwipeDownDistance = 90;   // 下滑距离阈值
-static constexpr uint32_t kPettingRevertMs = 1500;  // 摸头松手回弹延时
+static constexpr uint32_t kPettingRevertMs = 2500;  // 摸头松手回弹延时 (2500ms)
+static constexpr uint32_t kPokingRevertMs = 2000;   // 戳脸受惊回弹延时 (2000ms)
 static constexpr int kGazeMaxOffsetPx = 14;          // 视线跟随最大水平偏移
 
 static const lv_image_dsc_t* MapEmotionToGif(const char* emotion) {
@@ -95,7 +95,7 @@ void MinyueDisplay::SetupUI() {
     lv_obj_center(bg_image_);
     lv_obj_move_background(bg_image_);
 
-    // 2. 前景桌面垫位置放置 12-fps 细腻 GIF 动态桌宠 (220x200)
+    // 2. 前景桌面垫位置放置 10-fps 细腻 GIF 动态桌宠 (200x180)
     minyue_image_ = lv_image_create(lv_screen_active());
     lv_obj_set_pos(minyue_image_, MINYUE_BOX_X, MINYUE_BOX_Y);
     base_gif_dsc_ = &minyue_idle_gif;
@@ -183,9 +183,9 @@ void MinyueDisplay::HandlePress(lv_point_t& point) {
         return;
     }
 
-    if (point.y <= 160) {
-        // 摸摸头 -> 播放抚摸大笑 12-fps 细腻 GIF
-        ESP_LOGI(TAG, "Petting interaction triggered (y=%d)", point.y);
+    if (point.y <= kPettingZoneMaxY) {
+        // 摸摸头 -> 播放抚摸大笑 10-fps 细腻 GIF
+        ESP_LOGI(TAG, "Petting interaction triggered (y=%d <= %d)", point.y, kPettingZoneMaxY);
         PlayGif(&minyue_petting_gif);
 
         if (petting_revert_timer_ != nullptr) {
@@ -199,11 +199,11 @@ void MinyueDisplay::HandlePress(lv_point_t& point) {
                 }
                 self->petting_revert_timer_ = nullptr;
             },
-            2500, this);
+            kPettingRevertMs, this);
         lv_timer_set_repeat_count(petting_revert_timer_, 1);
     } else {
         // 戳脸互动 -> 播放思考蚊香眼吐泡泡 GIF
-        ESP_LOGI(TAG, "Poking interaction triggered (y=%d)", point.y);
+        ESP_LOGI(TAG, "Poking interaction triggered (y=%d > %d)", point.y, kPettingZoneMaxY);
         PlayGif(&minyue_thinking_gif);
 
         if (petting_revert_timer_ != nullptr) {
@@ -217,7 +217,7 @@ void MinyueDisplay::HandlePress(lv_point_t& point) {
                 }
                 self->petting_revert_timer_ = nullptr;
             },
-            2000, this);
+            kPokingRevertMs, this);
         lv_timer_set_repeat_count(petting_revert_timer_, 1);
     }
 }
