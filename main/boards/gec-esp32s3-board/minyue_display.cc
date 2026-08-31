@@ -26,22 +26,21 @@ static const lv_image_dsc_t* MapEmotionToGif(const char* emotion) {
     if (emotion == nullptr) {
         return &minyue_idle_gif;
     }
-    if (strcmp(emotion, "happy") == 0 || strcmp(emotion, "laughing") == 0 ||
-        strcmp(emotion, "loving") == 0 || strcmp(emotion, "embarrassed") == 0 ||
-        strcmp(emotion, "shy") == 0 || strcmp(emotion, "funny") == 0 ||
-        strcmp(emotion, "winking") == 0 || strcmp(emotion, "cool") == 0 ||
-        strcmp(emotion, "relaxed") == 0 || strcmp(emotion, "delicious") == 0 ||
-        strcmp(emotion, "kissy") == 0 || strcmp(emotion, "confident") == 0 ||
-        strcmp(emotion, "silly") == 0) {
-        return &minyue_petting_gif;
-    }
+    // 思考/疑惑状态 -> 播放螺旋眼 + 左上角问号气泡动效
     if (strcmp(emotion, "thinking") == 0 || strcmp(emotion, "confused") == 0 ||
         strcmp(emotion, "surprised") == 0 || strcmp(emotion, "shocked") == 0) {
         return &minyue_thinking_gif;
     }
+    // 说话/发声状态 -> 播放张嘴开合动效
     if (strcmp(emotion, "talking") == 0 || strcmp(emotion, "speaking") == 0) {
         return &minyue_speaking_gif;
     }
+    // 专属摸头/大笑/狂喜状态 -> 播放大手抚摸大笑动效
+    if (strcmp(emotion, "petting") == 0 || strcmp(emotion, "laughing") == 0 ||
+        strcmp(emotion, "loving") == 0 || strcmp(emotion, "kissy") == 0) {
+        return &minyue_petting_gif;
+    }
+    // 常规开心、待机与默认状态 -> 播放经典双马尾微风眨眼动效
     return &minyue_idle_gif;
 }
 
@@ -214,9 +213,10 @@ void MinyueDisplay::HandlePress(lv_point_t& point) {
         return;
     }
 
-    if (point.y <= kPettingZoneMaxY) {
+    // 摸摸头判定：优先保证抚摸头部与角色主体时触发开怀大笑 (PETTING)
+    if (point.y <= 180 || (point.x >= 100 && point.x <= 380 && point.y <= 220)) {
         // 摸摸头 -> 播放抚摸大笑 10-fps 细腻 GIF
-        ESP_LOGI(TAG, "Petting interaction triggered (y=%d <= %d)", point.y, kPettingZoneMaxY);
+        ESP_LOGI(TAG, "Petting interaction triggered (x=%d, y=%d)", point.x, point.y);
         PlayGif(&minyue_petting_gif);
 
         if (petting_revert_timer_ != nullptr) {
@@ -233,8 +233,8 @@ void MinyueDisplay::HandlePress(lv_point_t& point) {
             kPettingRevertMs, this);
         lv_timer_set_repeat_count(petting_revert_timer_, 1);
     } else {
-        // 戳脸互动 -> 播放思考蚊香眼吐泡泡 GIF
-        ESP_LOGI(TAG, "Poking interaction triggered (y=%d > %d)", point.y, kPettingZoneMaxY);
+        // 戳下部身体/边缘互动 -> 播放思考蚊香眼吐泡泡 GIF
+        ESP_LOGI(TAG, "Poking interaction triggered (x=%d, y=%d)", point.x, point.y);
         PlayGif(&minyue_thinking_gif);
 
         if (petting_revert_timer_ != nullptr) {
